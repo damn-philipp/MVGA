@@ -1,0 +1,267 @@
+/* ==========================================================================
+   STYLES.CSS
+   Layout, Komponenten und Modul-Styles
+   ========================================================================== */
+
+/* --- 1. RESET & BASIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--app-bg-start) 0%, var(--app-bg-end) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: 100px;
+    overscroll-behavior-y: none;
+    color: var(--text-main);
+    transition: background 0.3s, color 0.3s;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 2. KOMPONENTEN: CARDS & CONTAINER --- */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* --- 3. KOMPONENTEN: FORMULARE --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 15px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-main);
+    border-radius: var(--corner-radius);
+    font-size: 16px;
+    transition: border-color 0.3s;
+    font-family: inherit;
+    appearance: none;
+}
+
+.input-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* --- 4. KOMPONENTEN: BUTTONS --- */
+.action-button {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 10px;
+    box-shadow: none;
+    transition: transform 0.1s, opacity 0.2s;
+    color: white;
+}
+
+.action-button:active {
+    transform: scale(0.98);
+    opacity: 0.7;
+}
+
+.settings-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--float-btn-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--float-btn-shadow);
+    border: none !important;
+    outline: none;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    z-index: 10;
+}
+
+.settings-icon:active {
+    transform: scale(0.92);
+    opacity: 0.8;
+}
+
+/* --- 5. MODUL: HEADER --- */
+.header {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    color: var(--text-main);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin: 0;
+    grid-column: 2;
+    white-space: nowrap;
+}
+
+.header .settings-icon {
+    grid-column: 3;
+    justify-self: end;
+}
+
+/* --- 6. SPEZIFISCHE ABFAHRTEN STYLES --- */
+.departure-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.departure-item:last-child {
+    border-bottom: none;
+}
+
+.line-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    margin-right: 12px;
+    min-width: 45px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.line-u3 {
+    background-color: #ff6600;
+}
+
+.line-tram {
+    background-color: #ff0000;
+}
+
+.line-bus {
+    background-color: #003399;
+}
+
+.departure-info {
+    flex-grow: 1;
+}
+
+.departure-time {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+.station-header {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 15px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+}
+
+.blink {
+    animation: blinker 1.5s linear infinite;
+    color: var(--danger-color) !important;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* --- 7. MODUL: AKTIVE FAHRT / HINWEISE --- */
+.active-trip {
+    background: rgba(254, 243, 199, 0.9);
+    color: #333;
+    padding: 15px;
+    border-radius: var(--corner-radius);
+    margin-bottom: 20px;
+    border-left: 4px solid #f59e0b;
+    /* Warning color */
+}
+
+@media (prefers-color-scheme: dark) {
+    .active-trip {
+        background: rgba(60, 50, 20, 0.8);
+        color: #fff;
+    }
+}
+
+.departure-divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 8px 0;
+    opacity: 0.8;
+}
+
+/* Swap Button Specific */
+#swapBtn {
+    box-shadow: none;
+    background: var(--seg-bg);
+    margin-bottom: 0;
+    align-self: flex-end;
+    transform: translateY(-2px);
+    /* Kleine Korrektur für optische Mitte */
+}

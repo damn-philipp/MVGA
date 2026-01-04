@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- PWA Settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Abfahrten">
+
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+    <title>MVG Abfahrten</title>
+
+    <link rel="stylesheet" href="./css/themes.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="back-button hidden"></div> <!-- Placeholder for centering -->
+
+            <h1>Abfahrten</h1>
+
+            <button class="settings-icon" id="refreshBtn" aria-label="Aktualisieren">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 4v6h-6"></path>
+                    <path d="M1 20v-6h6"></path>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent">
+            <!-- Station Selector Card -->
+            <div class="card">
+                <div style="display: flex; align-items: flex-end; gap: 10px;">
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label for="stationSelect">Von</label>
+                        <select id="stationSelect">
+                            <option value="zuhause">Zuhause</option>
+                            <option value="sendlingertor">Sendlinger Tor</option>
+                        </select>
+                    </div>
+
+                    <button id="swapBtn" class="settings-icon" aria-label="Tauschen">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="8 21 3 21 3 16"></polyline>
+                            <line x1="3" y1="21" x2="20" y2="4"></line>
+                        </svg>
+                    </button>
+
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label for="destinationSelect">Nach</label>
+                        <select id="destinationSelect">
+                            <option value="sendlingertor">Sendlinger Tor</option>
+                            <option value="zuhause">Zuhause</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departures Container -->
+            <div id="departuresContainer">
+                <div class="card">
+                    <div class="empty-state">Wähle eine Haltestelle aus, um Abfahrten anzuzeigen.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="./js/mvg-api.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
