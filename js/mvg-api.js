@@ -27,6 +27,13 @@ const STATIONS = {
             shortName: 'Sendlinger Tor',
             allowedLines: null
         }
+    ],
+    'hohenzollernplatz': [
+        {
+            name: 'Hohenzollernplatz',
+            shortName: 'Hohenzollernplatz',
+            allowedLines: null
+        }
     ]
 };
 
@@ -60,6 +67,10 @@ function getDemoDepartures(stationName) {
     } else if (stationName === 'Sendlinger Tor') {
         [1, 5, 9, 13].forEach(min => demoData.push({ label: 'U1', destination: 'Mangfallplatz', realtimeDepartureTime: now + min * 60000, transportType: 'U_BAHN' }));
         [2, 6, 10, 14].forEach(min => demoData.push({ label: 'U2', destination: 'Messestadt Ost', realtimeDepartureTime: now + min * 60000, transportType: 'U_BAHN' }));
+    } else if (stationName === 'Hohenzollernplatz') {
+        [2, 12, 22].forEach(min => demoData.push({ label: 'U2', destination: 'Feldmoching', realtimeDepartureTime: now + min * 60000, transportType: 'U_BAHN' }));
+        [5, 15, 25].forEach(min => demoData.push({ label: '12', destination: 'Scheidplatz', realtimeDepartureTime: now + min * 60000, transportType: 'TRAM' }));
+        [7, 17, 27].forEach(min => demoData.push({ label: '27', destination: 'Petuelring', realtimeDepartureTime: now + min * 60000, transportType: 'TRAM' }));
     }
 
     return demoData.map(d => ({ ...d, isDemo: true })).sort((a, b) => a.realtimeDepartureTime - b.realtimeDepartureTime);
@@ -74,15 +85,19 @@ async function fetchEfaDepartures(stationConfig) {
         name_dm: stationConfig.name,
         useRealtime: '1',
         mode: 'direct',
-        limit: '40'
+        limit: '400'
     });
 
     const targetUrl = `${MVV_EFA_API}?${params.toString()}`;
     const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 Sekunden Timeout
+
     try {
         console.log(`Lade EFA Daten für ${stationConfig.name}...`);
-        const response = await fetch(proxyUrl);
+        const response = await fetch(proxyUrl, { signal: controller.signal });
+        clearTimeout(timeoutId);
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 

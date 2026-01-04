@@ -4,6 +4,10 @@
    ========================================================================== */
 
 /* --- 1. RESET & BASIS --- */
+html {
+    scrollbar-gutter: stable;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -95,6 +99,35 @@ h2 {
     border-color: var(--primary-color);
 }
 
+/* Icon Support für Dropdowns */
+.input-group {
+    position: relative;
+}
+
+.input-group.icon-zuhause::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: auto;
+    bottom: 15px;
+    /* Vertikal zentriert (Input height ~50px, Icon 20px) */
+    width: 20px;
+    height: 20px;
+    background-color: var(--text-main);
+    mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.6816 20.5566'%3E%3Cpath d='M8.82812 19.5312L14.4922 19.5312L14.4922 13.2227C14.4922 12.7734 14.1992 12.4805 13.75 12.4805L9.58008 12.4805C9.13086 12.4805 8.82812 12.7734 8.82812 13.2227ZM0.839844 10.4297C1.11328 10.4297 1.33789 10.2832 1.54297 10.1172L11.3184 1.9043C11.4258 1.81641 11.5527 1.76758 11.6602 1.76758C11.7773 1.76758 11.8945 1.81641 12.002 1.9043L21.7871 10.1172C21.9824 10.2832 22.207 10.4297 22.4805 10.4297C23.0078 10.4297 23.3203 10.0488 23.3203 9.64844C23.3203 9.42383 23.2324 9.18945 23.0078 9.01367L12.832 0.46875C12.4609 0.15625 12.0605 0 11.6602 0C11.2598 0 10.8594 0.15625 10.4883 0.46875L0.3125 9.01367C0.0976562 9.18945 0 9.42383 0 9.64844C0 10.0488 0.3125 10.4297 0.839844 10.4297ZM18.0176 5.24414L20.4688 7.31445L20.4688 2.91016C20.4688 2.48047 20.1953 2.20703 19.7656 2.20703L18.7207 2.20703C18.3008 2.20703 18.0176 2.48047 18.0176 2.91016ZM5.05859 20.5371L18.2715 20.5371C19.6582 20.5371 20.4688 19.7461 20.4688 18.3789L20.4688 7.55859L18.8965 6.49414L18.8965 17.9883C18.8965 18.623 18.5547 18.9648 17.9395 18.9648L5.39062 18.9648C4.76562 18.9648 4.42383 18.623 4.42383 17.9883L4.42383 6.50391L2.85156 7.55859L2.85156 18.3789C2.85156 19.7559 3.66211 20.5371 5.05859 20.5371Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.6816 20.5566'%3E%3Cpath d='M8.82812 19.5312L14.4922 19.5312L14.4922 13.2227C14.4922 12.7734 14.1992 12.4805 13.75 12.4805L9.58008 12.4805C9.13086 12.4805 8.82812 12.7734 8.82812 13.2227ZM0.839844 10.4297C1.11328 10.4297 1.33789 10.2832 1.54297 10.1172L11.3184 1.9043C11.4258 1.81641 11.5527 1.76758 11.6602 1.76758C11.7773 1.76758 11.8945 1.81641 12.002 1.9043L21.7871 10.1172C21.9824 10.2832 22.207 10.4297 22.4805 10.4297C23.0078 10.4297 23.3203 10.0488 23.3203 9.64844C23.3203 9.42383 23.2324 9.18945 23.0078 9.01367L12.832 0.46875C12.4609 0.15625 12.0605 0 11.6602 0C11.2598 0 10.8594 0.15625 10.4883 0.46875L0.3125 9.01367C0.0976562 9.18945 0 9.42383 0 9.64844C0 10.0488 0.3125 10.4297 0.839844 10.4297ZM18.0176 5.24414L20.4688 7.31445L20.4688 2.91016C20.4688 2.48047 20.1953 2.20703 19.7656 2.20703L18.7207 2.20703C18.3008 2.20703 18.0176 2.48047 18.0176 2.91016ZM5.05859 20.5371L18.2715 20.5371C19.6582 20.5371 20.4688 19.7461 20.4688 18.3789L20.4688 7.55859L18.8965 6.49414L18.8965 17.9883C18.8965 18.623 18.5547 18.9648 17.9395 18.9648L5.39062 18.9648C4.76562 18.9648 4.42383 18.623 4.42383 17.9883L4.42383 6.50391L2.85156 7.55859L2.85156 18.3789C2.85156 19.7559 3.66211 20.5371 5.05859 20.5371Z' fill='black'/%3E%3C/svg%3E");
+    mask-size: contain;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.input-group.icon-zuhause select {
+    padding-left: 38px;
+}
+
 /* --- 4. KOMPONENTEN: BUTTONS --- */
 .action-button {
     width: 100%;
@@ -113,6 +146,15 @@ h2 {
 .action-button:active {
     transform: scale(0.98);
     opacity: 0.7;
+}
+
+.button-secondary {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    font-weight: 600;
+    border-radius: 999px;
+    border: none;
+    backdrop-filter: blur(5px);
 }
 
 .settings-icon {
@@ -138,6 +180,59 @@ h2 {
 .settings-icon:active {
     transform: scale(0.92);
     opacity: 0.8;
+}
+
+/* --- Segmented Control (Animated Sliding Pill) --- */
+.trip-type {
+    display: flex;
+    background: var(--seg-bg);
+    padding: 4px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.trip-type button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 12px 0;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: color 0.2s ease-in-out;
+}
+
+.trip-type button.active {
+    color: var(--seg-text) !important;
+}
+
+.glider {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    bottom: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    z-index: 1;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), background-color 0.3s;
+    box-shadow: var(--seg-shadow);
+    background-color: var(--seg-active-bg);
+}
+
+.trip-type button:first-of-type.active~.glider {
+    transform: translateX(0%);
+}
+
+.trip-type button:nth-of-type(2).active~.glider {
+    transform: translateX(100%);
 }
 
 /* --- 5. MODUL: HEADER --- */
@@ -177,27 +272,47 @@ h2 {
 
 .line-badge {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
     color: white;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 13px;
     margin-right: 12px;
-    min-width: 45px;
+    min-width: 42px;
     text-align: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Linien Farben */
+.line-u1 {
+    background-color: #52822F;
+}
+
+.line-u2 {
+    background-color: #C2243B;
 }
 
 .line-u3 {
-    background-color: #ff6600;
+    background-color: #EC6726;
+}
+
+.line-u4 {
+    background-color: #00A984;
+}
+
+.line-u5 {
+    background-color: #BB7A00;
+}
+
+.line-u6 {
+    background-color: #0065AD;
 }
 
 .line-tram {
-    background-color: #ff0000;
+    background-color: #E30613;
 }
 
 .line-bus {
-    background-color: #003399;
+    background-color: #00586A;
 }
 
 .departure-info {
@@ -205,9 +320,23 @@ h2 {
 }
 
 .departure-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 60px;
+}
+
+.departure-mins {
     font-weight: bold;
     color: var(--primary-color);
-    font-size: 18px;
+    font-size: 17px;
+}
+
+.departure-clock {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
 }
 
 .station-header {
@@ -222,6 +351,15 @@ h2 {
 
 .blink {
     animation: blinker 1.5s linear infinite;
+}
+
+.blink-red {
+    animation: blinker 1s linear infinite;
+}
+
+.blink-red,
+.blink-red .departure-mins,
+.blink-red strong {
     color: var(--danger-color) !important;
 }
 
@@ -231,7 +369,96 @@ h2 {
     }
 }
 
-/* --- 7. MODUL: AKTIVE FAHRT / HINWEISE --- */
+/* --- 7. MODUL: EINSTELLUNGEN --- */
+.settings-section {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.settings-section h3 {
+    margin-bottom: 15px;
+    color: var(--text-main);
+    font-size: 18px;
+}
+
+/* iOS Toggle Switch (iOS 26 "Long" Style) */
+/* Basiert auf @3x Screenshot Werten (189px Breite -> 63px CSS) */
+.ios-toggle-label {
+    position: relative;
+    display: inline-block;
+    width: 63px;
+    height: 34px;
+    margin-bottom: 0;
+}
+
+.ios-toggle-input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ios-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #E9E9EA;
+    transition: .4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* iOS Physics Curve */
+    border-radius: 999px;
+}
+
+.ios-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 30px;
+    width: 37px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 999px;
+    box-shadow: none;
+    /* Kein Schatten mehr laut iOS 26 */
+}
+
+.ios-toggle-input:checked+.ios-toggle-slider {
+    background-color: var(--success-color);
+}
+
+.ios-toggle-input:checked+.ios-toggle-slider:before {
+    transform: translateX(22px);
+}
+
+/* Inactive State Color Adjustments for Darker Themes */
+@media (prefers-color-scheme: dark) {
+    .ios-toggle-slider {
+        background-color: #39393D;
+    }
+}
+
+[data-theme="dark"] .ios-toggle-slider {
+    background-color: #39393D;
+}
+
+[data-theme="midnight"] .ios-toggle-slider {
+    background-color: #334155;
+}
+
+[data-theme="pastel"] .ios-toggle-slider {
+    background-color: #D1D9D4;
+    /* Passend zum Input Border */
+}
+
+
+/* --- 8. MODUL: AKTIVE FAHRT / HINWEISE --- */
 .active-trip {
     background: rgba(254, 243, 199, 0.9);
     color: #333;
@@ -252,16 +479,167 @@ h2 {
 .departure-divider {
     height: 1px;
     background: var(--card-border);
-    margin: 8px 0;
-    opacity: 0.8;
+    margin: 4px 0;
+    opacity: 0.5;
+}
+
+/* Selector Row Adjustment */
+.selector-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.selector-row>* {
+    min-width: 0;
+    /* Important for flex shrinking */
 }
 
 /* Swap Button Specific */
 #swapBtn {
-    box-shadow: none;
-    background: var(--seg-bg);
+    margin-left: 10px;
     margin-bottom: 0;
     align-self: flex-end;
     transform: translateY(-2px);
     /* Kleine Korrektur für optische Mitte */
+}
+
+#destinationGroup {
+    margin-left: 10px;
+}
+
+#departuresContainer {
+    transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity: 1;
+}
+
+/* --- ANIMATIONS / TRANSITIONS --- */
+.smooth-transition {
+    transition: max-width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        flex-grow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.2s linear,
+        margin 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.animated-hidden {
+    flex-grow: 0 !important;
+    max-width: 0 !important;
+    min-width: 0 !important;
+    flex-basis: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    opacity: 0;
+    border: none !important;
+    pointer-events: none;
+}
+
+/* --- iOS SPINNER --- */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    flex-direction: column;
+}
+
+.spinner-text {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ios-spinner {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+}
+
+.ios-spinner .blade {
+    position: absolute;
+    left: 44.5%;
+    top: 37%;
+    width: 11%;
+    height: 26%;
+    border-radius: 50%/20%;
+    background-color: var(--text-secondary);
+    transform-origin: center 150%;
+    animation: ios-spinner-fade 1s linear infinite;
+}
+
+.ios-spinner .blade:nth-child(1) {
+    transform: rotate(0deg) translate(0, -140%);
+    animation-delay: -1.0000s;
+}
+
+.ios-spinner .blade:nth-child(2) {
+    transform: rotate(30deg) translate(0, -140%);
+    animation-delay: -0.9167s;
+}
+
+.ios-spinner .blade:nth-child(3) {
+    transform: rotate(60deg) translate(0, -140%);
+    animation-delay: -0.8333s;
+}
+
+.ios-spinner .blade:nth-child(4) {
+    transform: rotate(90deg) translate(0, -140%);
+    animation-delay: -0.7500s;
+}
+
+.ios-spinner .blade:nth-child(5) {
+    transform: rotate(120deg) translate(0, -140%);
+    animation-delay: -0.6667s;
+}
+
+.ios-spinner .blade:nth-child(6) {
+    transform: rotate(150deg) translate(0, -140%);
+    animation-delay: -0.5833s;
+}
+
+.ios-spinner .blade:nth-child(7) {
+    transform: rotate(180deg) translate(0, -140%);
+    animation-delay: -0.5000s;
+}
+
+.ios-spinner .blade:nth-child(8) {
+    transform: rotate(210deg) translate(0, -140%);
+    animation-delay: -0.4167s;
+}
+
+.ios-spinner .blade:nth-child(9) {
+    transform: rotate(240deg) translate(0, -140%);
+    animation-delay: -0.3333s;
+}
+
+.ios-spinner .blade:nth-child(10) {
+    transform: rotate(270deg) translate(0, -140%);
+    animation-delay: -0.2500s;
+}
+
+.ios-spinner .blade:nth-child(11) {
+    transform: rotate(300deg) translate(0, -140%);
+    animation-delay: -0.1667s;
+}
+
+.ios-spinner .blade:nth-child(12) {
+    transform: rotate(330deg) translate(0, -140%);
+    animation-delay: -0.0833s;
+}
+
+@keyframes ios-spinner-fade {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.25;
+    }
 }
